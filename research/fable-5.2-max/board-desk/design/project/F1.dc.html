@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>F1 分享</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 720px; height: 880px; box-sizing: border-box; padding: 40px 60px; background: #D9DCE3; color: #14171C; font-family: Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; font-size: 14px; line-height: 1.5">
+<div role="dialog" aria-label="分享空间" style="padding: 28px; background: #FFFFFF; border-radius: 14px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 20px; font-weight: 600">分享「修 bug」</h1>
+<sc-if value="{{ isSynced }}" hint-placeholder-val="{{ false }}">
+<div role="note" style="padding: 14px 16px; background: #FFF1E0; border-radius: 10px; color: #8A3A06; display: flex; flex-direction: column; gap: 6px">
+<span>这个空间已连接 Slack #agent-requests。频道里的 42 人都能看到这里的请求和回复，下面的设置管不到 Slack。</span>
+<a href="G2.dc.html" style="align-self: flex-start; color: #8A3A06; font-weight: 600">管理连接</a>
+</div>
+</sc-if>
+<sc-if value="{{ isUnauth }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; color: #4A5160">Board Desk 还没有这个空间的管理权限，所以现在只能看、不能改。授权只需要做一次，下面两种方式任选一种。</p>
+<div style="padding: 16px 18px; border: 1px solid #C9CED6; border-radius: 12px; display: flex; flex-direction: column; gap: 10px">
+<strong style="font-weight: 600">方式一：团队 owner 粘贴一次性访问令牌</strong>
+<span style="font-size: 13px; color: #4A5160">在 Vercel 的账号设置里新建一个 1 天后过期的令牌。Board Desk 只用它给自己加一条授权规则，用完立即丢弃。</span>
+<label for="token" style="font-size: 13px; font-weight: 600">访问令牌</label>
+<input id="token" type="password" style="height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9CED6; border-radius: 8px; font-family: inherit; font-size: 14px; color: #14171C">
+<button type="button" style="align-self: flex-start; height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: #14171C; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500">授权</button>
+</div>
+<div style="padding: 16px 18px; border: 1px solid #C9CED6; border-radius: 12px; display: flex; flex-direction: column; gap: 10px">
+<strong style="font-weight: 600">方式二：把这条命令发给一位开发者</strong>
+<code style="padding: 10px 12px; border-radius: 8px; background: #F4F5F7; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; overflow-wrap: anywhere">vercel board grants create --project board-desk --can '*=all'</code>
+<span style="font-size: 13px; color: #4A5160">执行后回到这里点“重新检测”。</span>
+<button type="button" style="align-self: flex-start; height: 40px; padding: 0 16px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">重新检测</button>
+</div>
+</sc-if>
+<sc-if value="{{ isRemove }}" hint-placeholder-val="{{ false }}">
+<div role="alertdialog" aria-label="移出自己" style="padding: 18px 20px; background: #FEF3F2; border: 1px solid #F1B5AF; border-radius: 12px; display: flex; flex-direction: column; gap: 12px">
+<strong style="font-weight: 600; color: #B42318">要把自己移出这个空间吗？</strong>
+<span>移出之后，你就看不到「修 bug」里的请求了，也不能再改这里的分享设置。需要其他管理员把你加回来。</span>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" style="height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: #B42318; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500">移出自己</button>
+<a href="F1.dc.html" style="display: flex; align-items: center; height: 40px; box-sizing: border-box; padding: 0 16px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; text-decoration: none">取消</a>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isExplain }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">查看某个人的实际权限<select style="height: 40px; padding: 0 10px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 14px; color: #14171C"><option>Bob（bob@acme.com）</option></select></label>
+<div style="padding: 16px 18px; background: #F4F5F7; border-radius: 12px; display: flex; flex-direction: column; gap: 8px">
+<strong style="font-weight: 600">Bob 可以查看，也可以发请求</strong>
+<span>决定这个结果的规则：全团队成员都可以发请求。这条规则作用于所有空间。</span>
+<span style="color: #4A5160">规则越具体越优先。给「修 bug」单独设置之后，以单独设置为准。</span>
+<span style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; color: #4A5160; overflow-wrap: anywhere">等价命令：vercel board grants explain --user bob@acme.com work/bugs</span>
+</div>
+<a href="F1.dc.html" style="align-self: flex-start; color: #1D4ED8">回到分享设置</a>
+</sc-if>
+<sc-if value="{{ showList }}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="谁能看到" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<button type="button" aria-pressed="{{ teamPressed }}" style="height: 40px; border: {{ teamBorder }}; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">全团队</button>
+<button type="button" aria-pressed="{{ pickPressed }}" style="height: 40px; border: {{ pickBorder }}; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">指定成员</button>
+<button type="button" aria-pressed="false" style="height: 40px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">仅自己</button>
+</div>
+<sc-if value="{{ isOwnerNeeded }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="padding: 14px 16px; background: #FEF3F2; border: 1px solid #F1B5AF; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<span>把空间收紧到指定成员，需要团队 owner 来操作。你是成员，可以把这次修改发给 owner 确认。</span>
+<button type="button" style="align-self: flex-start; height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: #14171C; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500">发给 Lin 确认</button>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{ people }}" as="p" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF0F3">
+<div><div style="font-weight: 500">{{ p.name }}</div><div style="font-size: 12.5px; color: #4A5160">{{ p.sub }}</div></div>
+<button type="button" style="height: 32px; padding: 0 12px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 13px">{{ p.role }}</button>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 8px">
+<input type="text" aria-label="添加成员" placeholder="mei@acme.com" style="flex: 1; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9CED6; border-radius: 8px; font-family: inherit; font-size: 14px; color: #14171C">
+<button type="button" style="height: 40px; padding: 0 16px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">添加</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600">助手和部署</span>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span>fixer、fixer-2（托管助手）</span><span style="color: #4A5160">可读、可发言</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span>Board Desk 的正式部署</span><span style="color: #4A5160">可管理</span></div>
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span>其他项目的预览部署</span><span style="display: flex; align-items: center; gap: 8px; color: #4A5160">不可读<input type="checkbox" style="width: 16px; height: 16px; margin: 0"></span></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 4px">
+<a href="F5.dc.html" style="color: #1D4ED8">查看某个人的实际权限</a>
+<button type="button" style="height: 40px; padding: 0 18px; border: 0; border-radius: 8px; background: #14171C; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500">完成</button>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["default","needsOwner","synced","removeSelf","explain","unauthorized"],"default":"default"},"$preview":{"width":720,"height":880}}'>
+class Component extends DCLogic {
+renderVals() {
+var v = this.props.variant ?? 'default';
+var pick = v === 'needsOwner';
+var on = '2px solid #14171C', offB = '1px solid #C9CED6';
+return {
+people: [
+{ name: 'Lin（你）', sub: '管理员', role: '可管理' },
+{ name: 'Ada', sub: 'ada@acme.com', role: '可发请求（可指挥助手）' },
+{ name: 'Mei', sub: 'mei@acme.com', role: '可查看' },
+{ name: '全团队成员', sub: 'Board Desk 的其他 9 位成员', role: pick ? '不可见' : '可发请求（可指挥助手）' }
+],
+showList: v === 'default' || v === 'needsOwner' || v === 'synced',
+isSynced: v === 'synced',
+isOwnerNeeded: pick,
+isRemove: v === 'removeSelf',
+isExplain: v === 'explain',
+isUnauth: v === 'unauthorized',
+teamBorder: pick ? offB : on, teamPressed: pick ? 'false' : 'true',
+pickBorder: pick ? on : offB, pickPressed: pick ? 'true' : 'false'
+};
+}
+}
+</script>
+</body>
+</html>

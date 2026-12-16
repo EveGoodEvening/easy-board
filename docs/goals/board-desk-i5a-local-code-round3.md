@@ -1,0 +1,17 @@
+# I5al.p — independent static code review, round 3
+
+**Hold on one oracle-isolation defect: `rootId`.** Reviewed the whole pure cut, [`src/domain/setup.ts`](../../src/domain/setup.ts) and [`tests/unit/setup.test.ts`](../../tests/unit/setup.test.ts), both absent from `cdc1e38`, against [round one](board-desk-i5a-local-code-review.md), [round two](board-desk-i5a-local-code-rereview.md) and the [pure-cut conditions](board-desk-i5a-local-plan-review.md#pure-cut--implementation-conditions). The implementation still rejects a foreign current read before projecting evidence. The gap is in what the new matrix isolates, not the result the current implementation returns.
+
+## Finding: the `rootId` row also fails downstream root binding
+
+All seven [combined negatives](../../tests/unit/setup.test.ts#L113-L129) hold `expected` and the confirmed attempt fixed and change only the selected field on the current read, root, claim and work. Each retains `read-2`, `revision-7`, and the `run-2` claim/work match. Each compares the full `unavailable` result (all three milestones `unknown`, Home false) and the matched `working` control (state `claimed`, all three milestones `observed`, Home true).
+
+For `sourceId`, `tenantId`, `installationId`, `boardId`, `spaceId` and `submissionId`, the read-to-expected comparison is the only failing join: bypassing [that guard](../../src/domain/setup.ts#L72) would produce `working`. For `rootId`, bypassing it admits the foreign live root, but [`rootId = expected.rootId ?? liveRoot?.rootId`](../../src/domain/setup.ts#L74-L84) still selects `first-root`, while the claim and work carry `other`. The counterfactual returns `created` (Created observed, claim/work unknown, Home false), not `working`. The row catches guard removal and foreign Created, but it does not meet round two's requirement that read versus expected be the **only** failing join in each combined case.
+
+Use the admitted read's root downstream when the expected root is known; otherwise continue to require a live root to discover it. For example, after the guard, `const rootId = expected.rootId === undefined ? liveRoot?.rootId : read.rootId;` is equivalent for accepted inputs because a known expected root has already matched the read. Do not use `read.rootId ?? liveRoot?.rootId` unconditionally: an unknown expected root must not gain claim/work without a live root. Keep the current matrix and controls; with that change, bypassing only the expected-target guard would yield `working` for all seven rows.
+
+## Earlier coverage retained
+
+The seven read-only substitutions still leave all facts unchanged and assert full unavailable plus matched working. The per-fact mismatch matrix still exercises both read IDs and all target fields. The first-request cases still cover root discovery and competing roots, queued Created, Home without work, verified-first reload, stale same-actor runs, conflicting and noncurrent reads, and receipts/scenario/presentation/navigation that cannot substitute for evidence. The selector still intersects exact space, assistant, raw state, and issuer plus subject over already-authorized rows. Its literal sets, stable order and row identity, single-filter toggles and raw-state partition remain covered.
+
+Static review only. No checks run or evidence awarded. After convergence and a separate coordinator gate, the ceiling remains the named `EV02.local U.setup` observation and selection cases—not whole `EV02.local`, catalog, recovery, live selector, Board authorization, or an actual claim/run/work source.

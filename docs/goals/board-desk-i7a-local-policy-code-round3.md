@@ -1,0 +1,31 @@
+# I7a local assistant policy — static code review, round 3
+
+**Verdict: converged for the pure local cut.** The [rereview's residual claim-binding bypass](board-desk-i7a-local-policy-code-rereview.md) is closed. No remaining finding or same-root Replan trigger identified. Reviewed the three implementation paths in the isolated worktree against `828b4b1` and the [approved plan](board-desk-i7a-local-policy-plan.md), including its [round-three design verdict](board-desk-i7a-local-policy-plan-round3.md). The policy module and unit tests are new untracked files relative to that baseline; the tracked auth diff adds the two planned cases and their fixture/imports.
+
+## Claim binding and discriminating controls
+
+- `src/server/assistant-policy.ts:250–263,345–348,382`: `currentPublication` validates the current assistant association (including runtime principal), desired revision, local source/publication coordinates, requested pairs, and effective authority and pair set without reading `e.presence`. Presentation supplies that independently validated target directly to `claimsAt`, even if presence is not disclosed, missing, unusable, or its supplier is unavailable. `currentPresence` separately joins the envelope and disclosure targets; work still requires this join, available acquisition and an agreed fresh online sample (`:298–301`).
+- `:163–169,265–275,304–322`: when a current publication is valid, the claim must match its complete `(mode, source, revision, generation, actor, fullScope)` tuple. A matching tuple is not itself a claim grant: current viewer/assistant, space read, Board publication, selected live root/thread/version and actual claimant are still checked separately. Without a valid current publication, the claim-only path uses the independently admitted claim target and no presence samples; it cannot make presence known or work eligible.
+- `tests/unit/assistant-policy.test.ts:380–405`: the actor variant changes both the admitted target and the actual live claimant to `runtime/b`; the `fullScope` variant changes only the claim target's opaque scope key. Both otherwise satisfy the claim's own admission checks. Each suppresses the claim with matching online presence, with the presence field hidden, with no envelope, and with only the envelope target's `fullScope` mismatched. The last two keep the valid publication fixed and require unknown presence, unknown claim, and refused work. Removing only `publication` from each original mismatch restores the exact `work/a` / `101` claim while presence stays unknown and work refuses. These controls reject both the previous envelope-dependent bypass and a blanket deny of independently admitted claims. AP10–AP11 also retain the matching claim when current presence cannot establish online status.
+
+## Prior findings and accepted semantics
+
+- AP12 (`:407–424`) still isolates repository identity and pair disclosure from claim admission. Removing only A's repository identity leaves both partial scope views B-only and retains the A claim; pair-only loss also retains the claim. Removing only A's audience with both claims admitted leaves the exact B claim (`work/b` / `201`), both B-only scope views, and no A space, repository or claim ID.
+- AP11 (`:126–135,326–346`) still asserts complete original windows (`70–80`, `100–110`, `112–118`) and historical resolution `90–100`. Available acquisition yields online, eligible work and projected resolution `118–128`; unavailable and unknown each start from the original unresolved input and preserve the unresolved tail, exact claim and containment eligibility while refusing work.
+- AP08 retains the independent expected root/thread and record-thread-only refusal. Repository selection is not a task-owner relationship; credential assessment matches the whole effective set; work does not borrow human control. Pause/removal remain proposal eligibility and do not imply revocation, stopped work or task completion. AP14–AP15 retain original history and avoid choosing a winner among conflicting current policy facts. AP16 preserves the same Board batch, including the claimed root, waiting dependency, settlement text and ordinary reply with no pinned result identity.
+- KA01 still composes actual returned identity with separately supplied authority; its `{B}` alternative keeps the credential assessment and publication/online evidence coherent while excluding A from effective scope. KA02 still establishes an eligible freshly authenticated successor before independent entitlement losses.
+
+## Gate attribution
+
+The planned gates are unchanged: `typecheck`, `lint`, `build:core`, all 16 AP tests, the exact five auth passes with zero skips/TODOs, and the existing 15 `[EV18.agent-local]` regression cases. Static source selection:
+
+- `EV16.policy`: AP01–AP06, AP10–AP16 (13, local logic only). `EV18.runtime-policy`: AP01, AP02, AP04–AP09, AP13, AP15 (10, for the selected runtime). Seven overlap.
+- `K.auth` exact titles: the first two are new I7a runtime-policy cases; the other three are unchanged auth support:
+  1. `[I7a.policy] [EV18.runtime-policy] [K.auth] KA01 - authenticated identity composes with independent control and work authority`
+  2. `[I7a.policy] [EV18.runtime-policy] [K.auth] KA02 - fresh successor passes before independent authority loss`
+  3. `verifies trusted RSA/JWKS and documented ID token claims, returning identity only`
+  4. `session rotations are single-winner; CSRF is bound to the live session, installation and action`
+  5. `live sessions compose with independent team proof and current policy, not signed team or role claims`
+- `tests/unit/command-policy.test.ts` is unchanged I3 regression support, not recredited. Worker-reported results are not coordinator verification; this review establishes source selection and static behavior only, not check outcomes or skip/TODO totals.
+
+No selector closure, acceptance credit, hosted ownership/ACL, supported pinned runtime/package/license, or actual runtime isolation or enforcement follows. I3c/Q7 scoped identity, X7, Q9 and I7b/R5 activation obligations remain separate. No checks, code edits, provider/browser operations, ledger changes, commits or delegation. Interrupted `LC.files` was not inspected or touched.

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>A1 登录</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 900px; box-sizing: border-box; padding: 24px; display: flex; align-items: center; justify-content: center; background: #F4F5F7; color: #14171C; font-family: Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; font-size: 14px; line-height: 1.5">
+<div style="width: 100%; max-width: 440px; box-sizing: border-box; padding: 36px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 14px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="display: block; width: 26px; height: 26px; border-radius: 7px; background: #14171C"></span>
+<strong style="font-size: 16px; font-weight: 600">Board Desk</strong>
+</div>
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600">登录</h1>
+<p style="margin: 0; color: #4A5160">用你的 Vercel 账号登录。Board Desk 只读取你的名字、用户名和邮箱，不会代你做任何操作。</p>
+<a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 8px; background: #14171C; color: #FFFFFF; font-weight: 500; text-decoration: none">用 Vercel 账号登录</a>
+<p style="margin: 0; font-size: 12.5px; color: #4A5160">Acme 团队 · 管理员是 Lin</p>
+</sc-if>
+<sc-if value="{{ isDenied }}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600">你还不在成员名单里</h1>
+<p style="margin: 0; color: #4A5160">Board Desk 的成员由管理员邀请。你现在登录的是 mei@acme.com。</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" style="height: 44px; border: 0; border-radius: 8px; background: #14171C; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500">请 Lin 把我加进来</button>
+<a href="A1.dc.html" style="display: flex; align-items: center; justify-content: center; height: 44px; box-sizing: border-box; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; text-decoration: none">换一个账号登录</a>
+</div>
+<p style="margin: 0; font-size: 12.5px; color: #4A5160">加入之后，你能看到哪些空间由管理员决定。</p>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["login","denied"],"default":"login"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+var v = this.props.variant ?? 'login';
+return { isLogin: v !== 'denied', isDenied: v === 'denied' };
+}
+}
+</script>
+</body>
+</html>

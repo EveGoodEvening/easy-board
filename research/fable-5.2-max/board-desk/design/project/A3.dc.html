@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>A3 初始设置向导</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 1040px; box-sizing: border-box; padding: 24px 24px 56px; background: #F4F5F7; color: #14171C; font-family: Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; font-size: 14px; line-height: 1.5">
+<div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="display: block; width: 22px; height: 22px; border-radius: 6px; background: #14171C"></span>
+<strong style="font-size: 15px; font-weight: 600">Board Desk</strong>
+</div>
+<span style="font-size: 13px; color: #4A5160">初始设置 · Acme 团队</span>
+</div>
+<ol aria-label="设置步骤" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+<li style="padding-top: 8px; border-top: 3px solid {{ st.bar }}; font-size: 13px; font-weight: {{ st.weight }}; color: {{ st.ink }}">{{ st.label }}</li>
+</sc-for>
+</ol>
+<div style="padding: 32px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 14px; display: flex; flex-direction: column; gap: 20px">
+<sc-if value="{{ isScenario }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600">想让助手帮你做什么？</h1>
+<p style="margin: 0; color: #4A5160">选一个场景。空间、状态和一个示例请求会自动建好，之后都能改。</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px">
+<button type="button" aria-pressed="true" style="padding: 16px; border: 2px solid #14171C; border-radius: 12px; background: #FFFFFF; text-align: left; font-family: inherit; color: #14171C"><span style="display: block; font-size: 15px; font-weight: 600">修 bug</span><span style="display: block; margin-top: 4px; font-size: 13px; color: #4A5160">有人报问题，助手复现并提交修复</span></button>
+<button type="button" aria-pressed="false" style="padding: 17px; border: 1px solid #C9CED6; border-radius: 12px; background: #FFFFFF; text-align: left; font-family: inherit; color: #14171C"><span style="display: block; font-size: 15px; font-weight: 600">做需求</span><span style="display: block; margin-top: 4px; font-size: 13px; color: #4A5160">把一句话需求变成可评审的改动</span></button>
+<button type="button" aria-pressed="false" style="padding: 17px; border: 1px solid #C9CED6; border-radius: 12px; background: #FFFFFF; text-align: left; font-family: inherit; color: #14171C"><span style="display: block; font-size: 15px; font-weight: 600">修安全漏洞</span><span style="display: block; margin-top: 4px; font-size: 13px; color: #4A5160">跟踪漏洞并逐个修复</span></button>
+<button type="button" aria-pressed="false" style="padding: 17px; border: 1px solid #C9CED6; border-radius: 12px; background: #FFFFFF; text-align: left; font-family: inherit; color: #14171C"><span style="display: block; font-size: 15px; font-weight: 600">答疑</span><span style="display: block; margin-top: 4px; font-size: 13px; color: #4A5160">回答关于代码和进度的问题</span></button>
+</div>
+</sc-if>
+<sc-if value="{{ isConnect }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600">大家平时在哪里提需求？</h1>
+<p style="margin: 0; color: #4A5160">连接之后，同事在原来的地方发消息就能派活，助手也在同一个对话里回复。</p>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #E3E6EB">
+<div><div style="font-weight: 600">Slack</div><div style="font-size: 13px; color: #4A5160">{{ slackLine }}</div></div>
+<sc-if value="{{ slackIdle }}" hint-placeholder-val="{{ true }}">
+<a href="A5.dc.html" style="display: flex; align-items: center; height: 36px; box-sizing: border-box; padding: 0 14px; border-radius: 8px; background: #14171C; color: #FFFFFF; font-weight: 500; text-decoration: none">连接</a>
+</sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #E3E6EB">
+<div><div style="font-weight: 600">GitHub</div><div style="font-size: 13px; color: #4A5160">issue 和 pull request 会出现在空间里；默认只进不出</div></div>
+<button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">连接</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0">
+<div><div style="font-weight: 600">Linear</div><div style="font-size: 13px; color: #4A5160">空间里的新请求会同时建成 Linear issue</div></div>
+<button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">连接</button>
+</div>
+</div>
+<sc-if value="{{ isProgress }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 18px 20px; background: #F4F5F7; border-radius: 12px; display: flex; flex-direction: column; gap: 12px">
+<strong style="font-weight: 600">正在连接 Slack</strong>
+<sc-for list="{{ checks }}" as="ck" hint-placeholder-count="4">
+<div style="display: flex; align-items: flex-start; gap: 10px">
+<span aria-hidden="true" style="flex: none; display: block; width: 14px; height: 14px; margin-top: 3px; box-sizing: border-box; border-radius: 50%; {{ ck.dot }}"></span>
+<div><div style="color: {{ ck.ink }}">{{ ck.t }}</div><div style="font-size: 12.5px; color: #4A5160">{{ ck.m }}</div></div>
+</div>
+</sc-for>
+<a href="https://vercel.com/connect/slack" style="align-self: flex-start; color: #1D4ED8">打开 Vercel 的 Connect 页面</a>
+<span style="font-size: 12.5px; color: #4A5160">前两步在 Vercel 和 Slack 的页面里完成，这里会自动检测，不用回来点按钮。</span>
+</div>
+</sc-if>
+<sc-if value="{{ isConnected }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Slack 频道<select style="height: 40px; padding: 0 10px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 14px; color: #14171C"><option>#agent-requests（42 人）</option></select></label>
+<label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">对应的空间<select style="height: 40px; padding: 0 10px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; font-family: inherit; font-size: 14px; color: #14171C"><option>修 bug</option></select></label>
+</div>
+<div role="note" style="padding: 14px 16px; background: #FFF1E0; border-radius: 10px; color: #8A3A06; display: flex; flex-direction: column; gap: 10px">
+<span>连接后，#agent-requests 里的 42 人都能看到助手在这个空间的回复。Board Desk 的权限设置在 Slack 里不生效。</span>
+<label style="display: flex; align-items: center; gap: 8px"><input type="checkbox" checked="checked" style="width: 16px; height: 16px; margin: 0">助手的工作笔记只留在这里，不发到 Slack</label>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="padding: 16px 18px; background: #FEF3F2; border: 1px solid #F1B5AF; border-radius: 12px; display: flex; flex-direction: column; gap: 10px">
+<strong style="font-weight: 600; color: #B42318">应用还不在 #agent-requests 里</strong>
+<span>Slack 只把频道消息发给已经在频道里的应用。到那个频道里发一条 <code style="padding: 1px 6px; border-radius: 4px; background: #FFFFFF; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px">/invite @Board Desk</code>，这里会自动继续。</span>
+<a href="A6.dc.html" style="align-self: flex-start; display: flex; align-items: center; height: 36px; box-sizing: border-box; padding: 0 14px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; text-decoration: none">重新检测</a>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{ isAgent }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600">谁来干活？</h1>
+<p style="margin: 0; color: #4A5160">先加一个助手，之后随时可以再加。</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px">
+<a href="A9.dc.html" style="display: block; padding: 16px; border: {{ hostedBorder }}; border-radius: 12px; background: #FFFFFF; color: #14171C; text-decoration: none"><span style="display: block; font-size: 15px; font-weight: 600">托管助手</span><span style="display: block; margin-top: 4px; font-size: 13px; color: #4A5160">开箱即用，不用装任何东西；在隔离的沙箱里运行</span></a>
+<a href="A10.dc.html" style="display: block; padding: 16px; border: {{ ownBorder }}; border-radius: 12px; background: #FFFFFF; color: #14171C; text-decoration: none"><span style="display: block; font-size: 15px; font-weight: 600">我自己的 coding agent</span><span style="display: block; margin-top: 4px; font-size: 13px; color: #4A5160">Claude Code、Codex 等；需要一位开发者把一段话发给它</span></a>
+</div>
+<sc-if value="{{ isHosted }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 18px; background: #F0F8F4; border-radius: 12px; display: flex; flex-direction: column; gap: 6px">
+<strong style="font-weight: 600; color: #0F6B4F">fixer 已就绪</strong>
+<span>它只能在「修 bug」空间里读和发言，接触不到其他空间，也拿不到任何人的账号权限。</span>
+</div>
+</sc-if>
+<sc-if value="{{ isOwn }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<label for="prompt" style="font-size: 13px; font-weight: 600">把这段话发给你的 coding agent</label>
+<textarea id="prompt" rows="4" readonly="readonly" style="box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #C9CED6; border-radius: 8px; background: #F4F5F7; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; color: #14171C; resize: none">帮我接入团队的 Vercel Board。确认已安装 Vercel CLI 并登录，然后运行 npx skills add vercel/board --skill board。之后每条 vercel board 命令都加上 --as fixer。从 work/bugs 接单时加上 --from desk，这样才能领到 Board Desk 创建的请求。</textarea>
+<div style="padding: 14px 16px; background: #F0F8F4; border-radius: 10px; color: #0F6B4F; font-weight: 500">已连接：fixer（Ada 的助手）刚刚在 work/bugs 报到</div>
+<div role="note" style="padding: 14px 16px; background: #FFF1E0; border-radius: 10px; color: #8A3A06">它用的是 Ada 本人的权限：Ada 能看到的空间，它都能看到。想把范围限制在一个空间，请改用托管助手。</div>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{ isFirst }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600">发第一个请求试试</h1>
+<p style="margin: 0; color: #4A5160">像给同事留言一样写就行，不需要特别的格式。</p>
+</div>
+<label for="first" style="font-size: 13px; font-weight: 600">要让助手做什么？</label>
+<textarea id="first" rows="3" style="box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #C9CED6; border-radius: 8px; font-family: inherit; font-size: 14px; color: #14171C; resize: vertical">登录页在手机上按钮被遮住了，帮忙修一下</textarea>
+<sc-if value="{{ isSent }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 18px 20px; background: #F4F5F7; border-radius: 12px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ sentSteps }}" as="ck" hint-placeholder-count="3">
+<div style="display: flex; align-items: flex-start; gap: 10px">
+<span aria-hidden="true" style="flex: none; display: block; width: 14px; height: 14px; margin-top: 3px; box-sizing: border-box; border-radius: 50%; {{ ck.dot }}"></span>
+<div><div style="color: {{ ck.ink }}">{{ ck.t }}</div><div style="font-size: 12.5px; color: #4A5160">{{ ck.m }}</div></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px">
+<a href="{{ prevHref }}" style="display: flex; align-items: center; height: 40px; box-sizing: border-box; padding: 0 16px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; text-decoration: none">{{ prevLabel }}</a>
+<a href="{{ nextHref }}" style="display: flex; align-items: center; height: 40px; box-sizing: border-box; padding: 0 18px; border-radius: 8px; background: #14171C; color: #FFFFFF; font-weight: 500; text-decoration: none">{{ nextLabel }}</a>
+</div>
+</div>
+<p style="margin: 0; font-size: 12.5px; color: #4A5160">{{ saved }}</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["scenario","connectIdle","connectProgress","connectDone","connectError","agentChoose","agentHosted","agentOwn","firstInput","firstProgress"],"default":"scenario"},"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+renderVals() {
+var v = this.props.variant ?? 'scenario';
+var order = { scenario: 0, connectIdle: 1, connectProgress: 1, connectDone: 1, connectError: 1, agentChoose: 2, agentHosted: 2, agentOwn: 2, firstInput: 3, firstProgress: 3 };
+var at = order[v] ?? 0;
+var steps = ['1 选场景', '2 连工具', '3 加助手', '4 试一次'].map(function (label, i) {
+return { label: label, bar: i <= at ? '#14171C' : '#C9CED6', ink: i <= at ? '#14171C' : '#4A5160', weight: i === at ? 600 : 400 };
+});
+var done = 'background: #0F6B4F';
+var doing = 'border: 3px solid #1D4ED8';
+var todo = 'border: 2px solid #5F6878';
+var nav = {
+scenario: ['Main.dc.html', '稍后再设置', 'A4.dc.html', '继续'],
+connectIdle: ['A3.dc.html', '上一步', 'A8.dc.html', '先跳过'],
+connectProgress: ['A4.dc.html', '上一步', 'A6.dc.html', '继续'],
+connectDone: ['A4.dc.html', '上一步', 'A8.dc.html', '继续'],
+connectError: ['A4.dc.html', '上一步', 'A8.dc.html', '先跳过'],
+agentChoose: ['A6.dc.html', '上一步', 'A9.dc.html', '继续'],
+agentHosted: ['A8.dc.html', '上一步', 'A11.dc.html', '继续'],
+agentOwn: ['A8.dc.html', '上一步', 'A11.dc.html', '继续'],
+firstInput: ['A9.dc.html', '上一步', 'A12.dc.html', '发送'],
+firstProgress: ['A11.dc.html', '上一步', 'Main.dc.html', '进入首页']
+}[v] ?? ['Main.dc.html', '稍后再设置', 'A4.dc.html', '继续'];
+var saved = [
+'这一步替你省掉：规划 channel 路径和 label，例如 work/bugs、kind=bug。',
+'这一步替你省掉：安装 4 个包、vercel connect create slack、写 route 文件、部署。',
+'这一步替你省掉：npm i -g vercel、vercel login、npx skills add vercel/board，以及每条命令加 --as。',
+'这一步替你省掉：vercel board tasks create，再用 vercel board read 盯进度。'
+][at];
+var connect = at === 1;
+return {
+steps: steps,
+saved: saved,
+isScenario: at === 0,
+isConnect: connect,
+slackIdle: v === 'connectIdle',
+slackLine: v === 'connectDone' ? '已连接 Acme 工作区' : v === 'connectIdle' ? '在频道里发一条消息就是一个请求' : '正在连接 Acme 工作区',
+isProgress: v === 'connectProgress',
+isConnected: v === 'connectDone',
+isError: v === 'connectError',
+checks: [
+{ t: '在 Vercel 里创建 Slack connector', m: '已检测到 slack/acme', dot: done, ink: '#14171C' },
+{ t: '把应用安装到 Slack 工作区', m: '已安装到 Acme', dot: done, ink: '#14171C' },
+{ t: '把 connector 接到 Board Desk', m: '进行中，大约需要一分钟', dot: doing, ink: '#14171C' },
+{ t: '选择要连接的频道', m: '上一步完成后出现', dot: todo, ink: '#4A5160' }
+],
+isAgent: at === 2,
+isHosted: v === 'agentHosted',
+isOwn: v === 'agentOwn',
+hostedBorder: v === 'agentHosted' ? '2px solid #14171C' : '1px solid #C9CED6',
+ownBorder: v === 'agentOwn' ? '2px solid #14171C' : '1px solid #C9CED6',
+isFirst: at === 3,
+isSent: v === 'firstProgress',
+sentSteps: [
+{ t: '请求已创建', m: '在「修 bug」空间', dot: done, ink: '#14171C' },
+{ t: 'fixer 已接单', m: '8 秒后', dot: done, ink: '#14171C' },
+{ t: 'fixer 正在复现问题', m: '它中途掉线的话，请求会自动回到队列', dot: doing, ink: '#14171C' }
+],
+prevHref: nav[0], prevLabel: nav[1], nextHref: nav[2], nextLabel: nav[3]
+};
+}
+}
+</script>
+</body>
+</html>

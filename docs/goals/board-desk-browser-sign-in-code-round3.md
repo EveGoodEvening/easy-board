@@ -1,0 +1,8 @@
+# SI.browser — static review round 3
+
+**Closed: both remaining findings. No static review blocker.** Reviewed only the designated `t3-71317580-9393751eeff1eb4f` worktree sources against findings 2 and 3 of the [previous review](board-desk-browser-sign-in-code-rereview.md).
+
+- **Alias dispatch (finding 2).** `desk-routes.ts` classifies aliases from both the original path and its once-decoded form, keeping encoded query/fragment delimiters as path data. Both composed aliases now take the generic 404 branch before the ordinary method gate. Normalization never dispatches to a sign-in handler; literal routes alone do, and ordinary read method handling is unchanged. SI1 submits both aliases as raw targets and distinguishes generic 404 from ordinary 405, with no redirect, cookie write, or lifecycle, Board or provider work.
+- **Independent cookie ambiguity (finding 3).** `browser-sign-in.ts` rejects a start with duplicate session names before spending or saving an attempt and without writing cookies. Callback rejects that ambiguity before take or exchange, but clears only the pending cookie when its authenticated envelope matches the unique callback state. Multiple Cookie fields, duplicate pending names, and missing, invalid or mismatched binding cannot clear it. SI3 distinguishes the single-field mixed case (exact pending clear only) from no-clear controls and asserts zero takes and token requests with the stored attempt still pending.
+
+This closes the SI.browser static review only. No tests or other runtime checks were run or counted here; local execution remains with the coordinator.

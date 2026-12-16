@@ -1,0 +1,27 @@
+# Board Desk delivery corrections — independent P4r rereview
+
+**Verdict: A–C pass at plan level; no residual edit required.** Compared the [P4r findings](board-desk-delivery-p4-review.md) with the current [corrections overlay](board-desk-delivery-corrections.md), [P1](board-desk-delivery-evidence.md), [PRD](../../research/fable-5.2-max/board-desk/prd.md) and [ledger](board-desk.md). This is a disposition on the plan text, not adoption, ledger closure, implementation, hosted evidence, or product acceptance.
+
+## A / F13 — Passed
+
+- **Held-task read-back and successor handoff are independently executable gates.** P3-07 selects `EV07.projection` for release-off I4c: a second authorized reader verifies the full bound Q&A across pages on the still-held task, with zero release sends. It selects `EV07.release` for I4d: after Q5 and safe requeue, the actual next claimant reads the full bound paginated Q&A. I4c no longer consumes evidence produced by I4d. Neither raw unblock nor unrelated external requeue is admissible. Executable ordering does not establish that the hosted issuance, projection or release capabilities exist.
+- **Live creator-filter oracle is reciprocal.** P3-02 and P3-18 both select `EV02.creators`, and I5a names it as the live gate. It requires actual Desk, pre-existing, CLI and Slack origins under accepted Q7/external-origin treatment and protected I3c bindings for Desk creation. Spoofed or missing provenance cannot confer creator status; display name, profile, label and byline cannot substitute for authenticated subject. Unidentified origins require explicit accepted treatment or completeness remains unmet. `W.filters` checks combined filters and identical authorized board/list results through empty, live-change and removed-access states. Supplied-subject filtering and template recovery cannot pass this selector.
+
+## B / F14 — Passed
+
+The override index and P3-07 expressly preserve P1 `B-2.b` and replace only `B-2.c`’s unsafe success sequence, not the obligation to use C-2/C-3 rather than client-only removal. I4e and `EV07.surface` require three authorized ordinary actions directly in the desktop inbox—approve, deny and answer, with no detail navigation—and, for each action, an unauthorized direct server request that rejects before acceptance, projection or release. Shared handlers and phone evidence alone cannot pass this gate. Actual successful handoff remains Q5-gated.
+
+## C / F15 — Passed as an activation gate
+
+F2 distinguishes decision acceptance, frozen intent, durable acceptance of the canonical call at the named provider/dispatch boundary, and observed Board effect. `EV08.cutoff` barriers the worker after its final eligibility check but before handoff acceptance, commits cutoff, then resumes it and requires no first send. The inverse case tracks pre-cutoff acceptance through lost acknowledgement and recovery; any arriving projection is unusable history. Unknown acceptance is potentially effectful: keep the original attempt and cutoff, reconcile against authoritative evidence, and do not reopen or resend on a local status or timeout.
+
+`EV19.decision` repeats the ordering proof at the actual selected production boundary, including retry and recovery paths. A local barrier, lock, eligibility bit or transactional enqueue alone gives no production credit. Where ordering, durability or recovery is unproved, affected live dispatch stays disabled. The canonical cancel send instead requires the confirmed cutoff; the rule does not block cancellation itself. Exact proposal-to-hold association remains a separate issuance condition, not a release fence.
+
+## Preserved boundaries
+
+- **D4 / Q5:** zero unconditional release, including first send, manual recovery and delayed/replayed recovery. The cutoff/handoff proof does not replace the independent exact-hold fence or exhaustively proved mediation. Source C-2 still requires structured approval records and requeue for approve and deny; C-3 still requires requeue and full Q&A for the successor. A recorded decision or held-task read-back alone passes neither release obligation.
+- **D9:** accepted seams → local I3a → process-scoped I3b → I2h.a adapter review. I3a still uses real route/session/policy composition on official loopback Board without a shipped bypass. I3b still proves frozen real local SDK create/reply attempts and read-back in the known correlation window, with no I3a web-shell dependency, restart durability or live provenance credit. Neither cut inherits Q5–Q7 or hosted prerequisites.
+- **Prior rollback pass (P4r D / F16):** R1 still quarantines restored reads, sessions, streams, downloads and writes before service resumes on independent current authority and a fresh epoch/session. R2 still stops affected mutations and write-producing queues, reconciles outside and potentially effectful writes, and requires a proved independent non-rollback epoch anchor. R3–R5 retain real drain/suppression and prevent restoration of stale grants, pairing codes and guest access. The handoff changes strengthen recovery without replacing those gates; no adapter or cutover pass is implied.
+- **Source AC:** B-2, B-6 and C-2/C-3 remain obligations, not evidence credit. The overlay retains the 43 requirements, 66 original design states and existing milestone gates, including safe phase-1 phone approval. No new hosted capability is inferred.
+
+Static document review only. No tests, provider probes or browser work performed.

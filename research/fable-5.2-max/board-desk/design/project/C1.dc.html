@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>C1 请求详情</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1120px; background: #F4F5F7; color: #14171C; font-family: Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; font-size: 14px; line-height: 1.5">
+<nav aria-label="主导航" style="flex: 1 1 220px; box-sizing: border-box; padding: 20px 14px; background: #FFFFFF; border-right: 1px solid #E3E6EB; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<span aria-hidden="true" style="display: block; width: 22px; height: 22px; border-radius: 6px; background: #14171C"></span>
+<strong style="font-size: 15px; font-weight: 600">Board Desk</strong>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="Main.dc.html" style="display: block; padding: 8px 10px; border-radius: 8px; color: #4A5160; text-decoration: none">首页</a>
+<a href="E1.dc.html" style="display: block; padding: 8px 10px; border-radius: 8px; color: #4A5160; text-decoration: none">助手</a>
+<a href="G1.dc.html" style="display: block; padding: 8px 10px; border-radius: 8px; color: #4A5160; text-decoration: none">设置</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="padding: 0 10px 6px; font-size: 12px; font-weight: 600; color: #5F6878">空间</div>
+<a href="D1.dc.html" style="display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 8px; background: #ECEEF2; color: #14171C; font-weight: 600; text-decoration: none"><span>修 bug</span><span>6</span></a>
+<a href="D1.dc.html" style="display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 8px; color: #4A5160; text-decoration: none"><span>做需求</span><span style="color: #5F6878">3</span></a>
+<a href="D4.dc.html" style="display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 8px; color: #4A5160; text-decoration: none"><span>答疑</span><span style="color: #5F6878">0</span></a>
+</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 40px 48px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<a href="D1.dc.html" style="font-size: 13px; color: #4A5160; text-decoration: none">修 bug / 请求</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600">修复结算超时</h1>
+<span style="padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; color: {{ chipFg }}; background: {{ chipBg }}">{{ chip }}</span>
+</div>
+<div style="font-size: 13px; color: #4A5160">由 Lin 创建 · 今天 10:12 · {{ ownerLine }}</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px">
+<div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{ isApproval }}" hint-placeholder-val="{{ false }}">
+<section style="padding: 18px 20px; background: #FFF7EC; border: 1px solid #F0C9A0; border-radius: 12px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #8A3A06">fixer 需要你批准</h2>
+<p style="margin: 0">要在生产库上跑一次数据库迁移：给 orders 表加一个索引。迁移期间这张表大约会锁 2 秒。</p>
+<sc-if value="{{ isConfirm }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px 16px; background: #FFFFFF; border: 1px solid #B42318; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<strong style="font-weight: 600; color: #B42318">这一步执行后不能撤销</strong>
+<label style="display: flex; align-items: flex-start; gap: 8px"><input type="checkbox" style="width: 16px; height: 16px; margin: 3px 0 0">我看过迁移脚本，也知道出问题时怎么回滚</label>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: #B42318; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500">确认批准</button>
+<button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">取消</button>
+</div>
+<span style="font-size: 12.5px; color: #4A5160">这类审批只能在 Board Desk 里完成，Slack 里点表情不算数。</span>
+</div>
+</sc-if>
+<sc-if value="{{ isPlainApproval }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: #14171C; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500">批准</button>
+<button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">拒绝</button>
+<button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">先问一句</button>
+</div>
+</sc-if>
+<span style="font-size: 12.5px; color: #4A5160">批准后会留下一条记录：批准人 Lin、时间、批准的内容。助手只认这条记录，不认线程里的普通回复。</span>
+</section>
+</sc-if>
+<sc-if value="{{ isQuestion }}" hint-placeholder-val="{{ false }}">
+<section style="padding: 18px 20px; background: #FFF7EC; border: 1px solid #F0C9A0; border-radius: 12px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #8A3A06">fixer 有个问题</h2>
+<p style="margin: 0">超时后是直接提示用户“稍后再试”，还是自动重试一次再提示？我倾向自动重试一次。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: #14171C; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500">按你的建议来</button>
+<button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">直接提示用户</button>
+<button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">写一段回答</button>
+</div>
+<span style="font-size: 12.5px; color: #4A5160">回答后请求会回到队列，接手的助手能读到完整的问答。</span>
+</section>
+</sc-if>
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<section style="padding: 18px 20px; background: #F0F8F4; border: 1px solid #A9D5C2; border-radius: 12px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #0F6B4F">结果</h2>
+<p style="margin: 0">已修复。结算接口调用库存服务时加了 3 秒超时和一次自动重试，orders 表的索引也已加上。相关测试全部通过。</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px">
+<a href="https://github.com" style="color: #1D4ED8">查看改动 #482</a>
+<span style="color: #4A5160">fixer 完成于今天 11:05 · 迁移由 Lin 在 10:41 批准</span>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ isFailed }}" hint-placeholder-val="{{ false }}">
+<section style="padding: 18px 20px; background: #FEF3F2; border: 1px solid #F1B5AF; border-radius: 12px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #B42318">没做成</h2>
+<p style="margin: 0">fixer 放弃了这个请求。原因：按描述没能复现超时，日志里也没有找到对应的报错。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: #14171C; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500">补充信息后重试</button>
+<button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">原样重试</button>
+<button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">取消请求</button>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ isWaiting }}" hint-placeholder-val="{{ false }}">
+<section style="padding: 18px 20px; background: #FFFFFF; border: 1px solid #C9CED6; border-radius: 12px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">排在「升级支付 SDK」之后</h2>
+<p style="margin: 0; color: #4A5160">前面的请求完成后，这个请求会自动进入待接单。前面的请求如果没做成或被取消，这里会一直等，需要你来处理。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">换一个前置请求</button>
+<button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">不用等，直接开始</button>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ isRequeued }}" hint-placeholder-val="{{ false }}">
+<section style="padding: 18px 20px; background: #FFFFFF; border: 1px solid #C9CED6; border-radius: 12px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">fixer 掉线了，请求已回到队列</h2>
+<p style="margin: 0; color: #4A5160">助手超过 5 分钟没有报到。之前的记录都还在，下一个接手的助手会先把它们读一遍。你不需要做任何事。</p>
+</section>
+</sc-if>
+<sc-if value="{{ isCanceled }}" hint-placeholder-val="{{ false }}">
+<section style="padding: 18px 20px; background: #FFFFFF; border: 1px solid #C9CED6; border-radius: 12px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">已取消</h2>
+<p style="margin: 0; color: #4A5160">Lin 在今天 10:50 取消了这个请求。原因：这个问题已经由昨晚的部署解决。</p>
+</section>
+</sc-if>
+<section aria-label="工作记录" style="padding: 20px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{ items }}" as="m" hint-placeholder-count="4">
+<div style="display: flex; gap: 12px">
+<span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; font-size: 12px; font-weight: 600; color: {{ m.fg }}; background: {{ m.bg }}">{{ m.av }}</span>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 12.5px; color: #4A5160"><strong style="font-weight: 600; color: #14171C">{{ m.who }}</strong> · {{ m.at }}</div>
+<div style="margin-top: 2px; color: {{ m.ink }}">{{ m.text }}</div>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ hasNotes }}" hint-placeholder-val="{{ true }}">
+<button type="button" style="align-self: flex-start; height: 32px; padding: 0 12px; border: 1px dashed #C9CED6; border-radius: 8px; background: #FFFFFF; color: #4A5160; font-family: inherit; font-size: 13px">展开 4 条工作笔记（仅内部可见）</button>
+</sc-if>
+<sc-if value="{{ isTyping }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; color: #1D4ED8">fixer 正在跑测试…</div>
+</sc-if>
+</section>
+<sc-if value="{{ canReply }}" hint-placeholder-val="{{ true }}">
+<form style="margin: 0; padding: 16px; background: #FFFFFF; border: 1px solid {{ replyBorder }}; border-radius: 12px; display: flex; flex-direction: column; gap: 10px">
+<label for="reply" style="font-size: 13px; font-weight: 600">补充说明</label>
+<textarea id="reply" rows="2" placeholder="用户是在微信内置浏览器里遇到的" style="box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid #C9CED6; border-radius: 8px; font-family: inherit; font-size: 14px; color: #14171C; resize: vertical"></textarea>
+<sc-if value="{{ sendFailed }}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; font-size: 13px; color: #B42318">没发出去：Board 暂时连不上。你写的内容还在，可以直接重试。</p>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+<label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #4A5160"><input type="checkbox" style="width: 16px; height: 16px; margin: 0">仅内部可见，不发到 Slack</label>
+<button type="button" style="height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: #14171C; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500">{{ sendLabel }}</button>
+</div>
+</form>
+</sc-if>
+</div>
+<aside style="flex: 1 1 260px; min-width: 0; padding: 18px 20px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; display: flex; flex-direction: column; gap: 14px; font-size: 13px">
+<div><div style="color: #4A5160">空间</div><div style="font-weight: 500">修 bug</div></div>
+<div><div style="color: #4A5160">助手</div><div style="font-weight: 500">{{ owner }}</div></div>
+<div><div style="color: #4A5160">顺序</div><div style="font-weight: 500">{{ needs }}</div></div>
+<div><div style="color: #4A5160">同步到</div><a href="H2.dc.html" style="font-weight: 500; color: #1D4ED8">Slack #agent-requests 的线程</a></div>
+<div><div style="color: #4A5160">谁能看到</div><div style="font-weight: 500">修 bug 空间的成员，以及 Slack 频道里的 42 人</div></div>
+<sc-if value="{{ canCancel }}" hint-placeholder-val="{{ true }}">
+<button type="button" style="align-self: flex-start; height: 34px; padding: 0 12px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #B42318; font-family: inherit; font-size: 13px">取消请求</button>
+</sc-if>
+<a href="{{ techHref }}" style="color: #1D4ED8">{{ techLabel }}</a>
+<sc-if value="{{ isTech }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 12px; background: #F4F5F7; border-radius: 8px; display: flex; flex-direction: column; gap: 8px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 12px; color: #14171C; overflow-wrap: anywhere">
+<span>id: msg_01JD8K2M4Q</span>
+<span>channel: work/bugs</span>
+<span>board.task=claimed</span>
+<span>claimed by: desk/fixer</span>
+<span style="color: #4A5160">等价命令</span>
+<span>vercel board read msg_01JD8K2M4Q</span>
+<span>vercel board reply msg_01JD8K2M4Q "…"</span>
+<span>vercel board tasks cancel msg_01JD8K2M4Q "…"</span>
+</div>
+</sc-if>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["claimed","approval","irreversible","question","completed","failed","waiting","requeued","canceled","tech","sendFailed"],"default":"claimed"},"$preview":{"width":1440,"height":1120}}'>
+class Component extends DCLogic {
+renderVals() {
+var v = this.props.variant ?? 'claimed';
+var me = { av: 'L', who: 'Lin', fg: '#14171C', bg: '#ECEEF2', ink: '#14171C' };
+var bot = { av: 'F', who: 'fixer', fg: '#1D4ED8', bg: '#E8F0FF', ink: '#14171C' };
+var sys = { av: '·', who: '系统', fg: '#4A5160', bg: '#F4F5F7', ink: '#4A5160' };
+function say(p, at, text) { return { av: p.av, who: p.who, fg: p.fg, bg: p.bg, ink: p.ink, at: at, text: text }; }
+var items = [say(me, '10:12', '结算页偶尔超时，用户反馈付款后一直转圈。帮忙查一下。')];
+var started = [
+say(sys, '10:13', 'fixer 已接单'),
+say(bot, '10:15', '计划：先复现，再查结算接口到库存服务的调用，最后补测试。'),
+say(bot, '10:32', '复现了。库存服务响应慢的时候，结算接口没有设超时，所以一直等。准备加 3 秒超时和一次重试。')
+];
+var chip = '进行中', chipFg = '#1D4ED8', chipBg = '#E8F0FF', owner = 'fixer（托管助手）';
+var orange = function () { chipFg = '#B54708'; chipBg = '#FFF1E0'; };
+var gray = function () { chipFg = '#4A5160'; chipBg = '#ECEEF2'; };
+if (v === 'waiting') {
+chip = '排队中'; gray(); owner = '还没有助手接单';
+} else if (v === 'requeued') {
+items = items.concat(started, [say(sys, '10:38', 'fixer 超过 5 分钟没有报到，请求回到待接单')]);
+chip = '待接单'; gray(); owner = '等待下一个助手';
+} else if (v === 'canceled') {
+items = items.concat([say(sys, '10:50', 'Lin 取消了请求')]);
+chip = '已取消'; gray(); owner = '无';
+} else if (v === 'failed') {
+items = items.concat([say(sys, '10:13', 'fixer 已接单'), say(bot, '10:40', '试了三种方式都没能复现，日志里也没有超时记录。需要更具体的复现步骤。'), say(sys, '10:41', 'fixer 放弃了这个请求')]);
+chip = '没做成'; chipFg = '#B42318'; chipBg = '#FDECEA'; owner = 'fixer（已放弃）';
+} else if (v === 'approval' || v === 'irreversible') {
+items = items.concat(started, [say(bot, '10:40', '修复还需要给 orders 表加索引，要跑一次数据库迁移。这一步需要你批准。')]);
+chip = '等你批准'; orange();
+} else if (v === 'question') {
+items = items.concat(started, [say(bot, '10:36', '超时后是直接提示用户，还是自动重试一次再提示？')]);
+chip = '等你回答'; orange();
+} else if (v === 'completed') {
+items = items.concat(started, [say(sys, '10:41', 'Lin 批准了数据库迁移（通过 Board Desk）'), say(bot, '11:05', '已完成，测试全部通过。')]);
+chip = '已完成'; chipFg = '#0F6B4F'; chipBg = '#E3F3EC';
+} else {
+items = items.concat(started);
+}
+var live = v === 'claimed' || v === 'tech' || v === 'sendFailed';
+var ended = v === 'completed' || v === 'canceled';
+return {
+items: items,
+chip: chip, chipFg: chipFg, chipBg: chipBg,
+owner: owner,
+ownerLine: v === 'waiting' ? '还没有助手接单' : '助手 fixer',
+needs: v === 'waiting' ? '排在「升级支付 SDK」之后' : '没有前置请求',
+isApproval: v === 'approval' || v === 'irreversible',
+isPlainApproval: v === 'approval',
+isConfirm: v === 'irreversible',
+isQuestion: v === 'question',
+isDone: v === 'completed',
+isFailed: v === 'failed',
+isWaiting: v === 'waiting',
+isRequeued: v === 'requeued',
+isCanceled: v === 'canceled',
+isTyping: live,
+hasNotes: v !== 'waiting' && v !== 'canceled',
+canReply: !ended,
+canCancel: !ended,
+sendFailed: v === 'sendFailed',
+sendLabel: v === 'sendFailed' ? '重试发送' : '发送',
+replyBorder: v === 'sendFailed' ? '#B42318' : '#E3E6EB',
+isTech: v === 'tech',
+techLabel: v === 'tech' ? '收起技术细节' : '显示技术细节',
+techHref: v === 'tech' ? 'C1.dc.html' : 'C10.dc.html'
+};
+}
+}
+</script>
+</body>
+</html>

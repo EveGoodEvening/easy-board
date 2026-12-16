@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>H1 Slack 线程</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 720px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; background: #FFFFFF; color: #14171C; font-family: Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; font-size: 14px; line-height: 1.5">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #E3E6EB">
+<strong style="font-size: 15px; font-weight: 600">#agent-requests 里的线程</strong>
+<span style="font-size: 12.5px; color: #4A5160">Slack 中的样子（示意，非 Slack 原界面）</span>
+</div>
+<div style="flex: 1; min-height: 0; padding: 18px 20px; display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{ msgs }}" as="m" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px">
+<span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; font-size: 14px; font-weight: 600; color: {{ m.fg }}; background: {{ m.bg }}">{{ m.av }}</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><strong style="font-weight: 600">{{ m.name }}</strong><span style="padding: 0 6px; border-radius: 4px; background: #ECEEF2; font-size: 11.5px; color: #4A5160">{{ m.tag }}</span><span style="font-size: 12.5px; color: #4A5160">{{ m.at }}</span></div>
+<sc-if value="{{ m.hasPill }}" hint-placeholder-val="{{ false }}">
+<span style="align-self: flex-start; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500; color: {{ m.pillFg }}; background: {{ m.pillBg }}">{{ m.pill }}</span>
+</sc-if>
+<div>{{ m.text }}</div>
+<sc-if value="{{ m.hasLink }}" hint-placeholder-val="{{ false }}">
+<a href="C1.dc.html" style="align-self: flex-start; color: #1D4ED8">{{ m.link }}</a>
+</sc-if>
+<sc-if value="{{ m.hasReact }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 8px">
+<span style="display: flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; border: 1px solid #1D4ED8; background: #E8F0FF; font-size: 12.5px; color: #1D4ED8"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="对勾"><path d="M2 6.5l2.5 2.5L10 3.5"></path></svg>1</span>
+<span style="display: flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; border: 1px solid #C9CED6; font-size: 12.5px; color: #4A5160"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="叉号"><path d="M3 3l6 6M9 3l-6 6"></path></svg>0</span>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ isTyping }}" hint-placeholder-val="{{ false }}">
+<div style="padding-left: 48px; font-size: 13px; color: #4A5160">fixer 正在跑测试…</div>
+</sc-if>
+</div>
+<div style="padding: 14px 20px; border-top: 1px solid #E3E6EB">
+<label for="thread-reply" style="display: block; padding-bottom: 6px; font-size: 12.5px; color: #4A5160">在线程里回复，助手会看到</label>
+<input id="thread-reply" type="text" placeholder="用户是在微信内置浏览器里遇到的" style="width: 100%; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9CED6; border-radius: 8px; font-family: inherit; font-size: 14px; color: #14171C">
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["created","progress","approval","done"],"default":"created"},"$preview":{"width":720,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+var v = this.props.variant ?? 'created';
+function msg(who, at, text, extra) {
+var p = { mei: ['M', 'Mei', '成员', '#14171C', '#ECEEF2'], desk: ['B', 'Board Desk', '应用', '#FFFFFF', '#14171C'], fixer: ['F', 'fixer', '助手', '#1D4ED8', '#E8F0FF'] }[who];
+var m = { av: p[0], name: p[1], tag: p[2], fg: p[3], bg: p[4], at: at, text: text, hasPill: false, pill: '', pillFg: '', pillBg: '', hasLink: false, link: '', hasReact: false };
+for (var k in (extra || {})) { m[k] = extra[k]; }
+return m;
+}
+var pills = {
+created: ['待接单', '#4A5160', '#ECEEF2', '已创建请求。有助手接单后，这条消息会原地更新。'],
+progress: ['进行中 · fixer', '#1D4ED8', '#E8F0FF', 'fixer 已接单。进度会回复在这个线程里。'],
+approval: ['等批准', '#B54708', '#FFF1E0', 'fixer 在等一个批准，见下面的消息。'],
+done: ['已完成', '#0F6B4F', '#E3F3EC', 'fixer 已完成，结果见下面的消息。']
+}[v] ?? ['待接单', '#4A5160', '#ECEEF2', ''];
+var msgs = [
+msg('mei', '10:12', '结算页偶尔超时，用户反馈付款后一直转圈。帮忙查一下。'),
+msg('desk', '10:12（已编辑）', pills[3], { hasPill: true, pill: pills[0], pillFg: pills[1], pillBg: pills[2], hasLink: true, link: '在 Board Desk 里查看' })
+];
+if (v === 'progress') {
+msgs.push(msg('fixer', '10:15', '计划：先复现，再查结算接口到库存服务的调用，最后补测试。'));
+}
+if (v === 'approval') {
+msgs.push(msg('desk', '10:40', 'fixer 需要批准：给 orders 表加一个索引（数据库迁移）。有审批权的人点对勾表示批准，点叉号表示拒绝，也可以直接回复。', { hasReact: true }));
+msgs.push(msg('desk', '10:41', 'Lin 批准了。fixer 继续中。'));
+}
+if (v === 'done') {
+msgs.push(msg('fixer', '11:05', '已修复：结算接口加了 3 秒超时和一次自动重试，测试全部通过。', { hasLink: true, link: '查看改动 #482' }));
+}
+return { msgs: msgs, isTyping: v === 'progress' };
+}
+}
+</script>
+</body>
+</html>

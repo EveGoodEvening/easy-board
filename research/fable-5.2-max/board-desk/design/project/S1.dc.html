@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>S1 系统状态</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 900px; box-sizing: border-box; padding: 40px 24px 56px; background: #F4F5F7; color: #14171C; font-family: Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; font-size: 14px; line-height: 1.5">
+<div style="max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<sc-if value="{{ isMessage }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 160px; align-self: center; width: 100%; max-width: 480px; box-sizing: border-box; padding: 36px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 14px; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{ isNotFound }}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600">找不到这个请求</h1>
+<p style="margin: 0; color: #4A5160">它可能已经被删除，也可能在一个没有分享给你的空间里。两种情况在这里看起来是一样的。</p>
+<a href="Main.dc.html" style="align-self: flex-start; display: flex; align-items: center; height: 40px; box-sizing: border-box; padding: 0 16px; border-radius: 8px; background: #14171C; color: #FFFFFF; font-weight: 500; text-decoration: none">回到首页</a>
+</sc-if>
+<sc-if value="{{ isBusy }}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600">Board 让我们稍等一下</h1>
+<p style="margin: 0; color: #4A5160">请求太频繁，暂时被限流了。30 秒后会自动重试，你刚才写的内容都还在，不用重新输入。</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<button type="button" style="height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: #14171C; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500">立即重试</button>
+<span style="font-size: 13px; color: #4A5160">27 秒后自动重试</span>
+</div>
+<p style="margin: 0; font-size: 12.5px; color: #4A5160">所有成员和托管助手共用同一个额度。经常出现的话，请联系管理员。</p>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ isToasts }}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600">提示条与提示消息</h1>
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">提示条：留在页面顶部，直到问题解决</h2>
+<div role="status" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 10px; background: #FFF1E0; color: #8A3A06"><span>实时更新中断，正在重新连接。现在看到的内容可能不是最新的。</span><button type="button" style="height: 34px; padding: 0 12px; border: 1px solid #E0B48A; border-radius: 8px; background: #FFFFFF; color: #8A3A06; font-family: inherit; font-size: 14px">立即重试</button></div>
+<div role="status" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 10px; background: #FFF1E0; color: #8A3A06"><span>现在没有助手在线，新请求会一直排队。</span><button type="button" style="height: 34px; padding: 0 12px; border: 1px solid #E0B48A; border-radius: 8px; background: #FFFFFF; color: #8A3A06; font-family: inherit; font-size: 14px">添加助手</button></div>
+<div role="alert" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 10px; background: #FEF3F2; border: 1px solid #F1B5AF; color: #14171C"><span>#feature-asks 收不到消息了：应用不在频道里。</span><button type="button" style="height: 34px; padding: 0 12px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">去处理</button></div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">提示消息：出现在右下角，几秒后自动消失</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div role="status" style="padding: 12px 16px; border-radius: 10px; background: #14171C; color: #FFFFFF">已批准，fixer 继续中</div>
+<div role="status" style="padding: 12px 16px; border-radius: 10px; background: #14171C; color: #FFFFFF">请求已创建</div>
+<div role="status" style="padding: 12px 16px; border-radius: 10px; background: #14171C; color: #FFFFFF">已复制</div>
+<div role="alert" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px; background: #B42318; color: #FFFFFF"><span>没发出去，内容还在</span><button type="button" style="height: 30px; padding: 0 10px; border: 1px solid #FFFFFF; border-radius: 6px; background: #B42318; color: #FFFFFF; font-family: inherit; font-size: 13px">重试</button></div>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ isKit }}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600">状态与基础样式</h1>
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">请求的状态</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="8">
+<span style="padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; color: {{ c.fg }}; background: {{ c.bg }}">{{ c.t }}</span>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; color: #4A5160">橙色只用于“等你处理”。看板的列标记同时用形状区分：空心圆是待接单，蓝色实心圆是进行中，橙色方块是等人，深绿实心圆是已结束。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="display: block; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; border: 2px solid #5F6878"></span>待接单</span>
+<span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="display: block; width: 10px; height: 10px; border-radius: 50%; background: #1D4ED8"></span>进行中</span>
+<span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="display: block; width: 10px; height: 10px; border-radius: 2px; background: #C2410C"></span>等人</span>
+<span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="display: block; width: 10px; height: 10px; border-radius: 50%; background: #0F6B4F"></span>已结束</span>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">按钮</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<button type="button" style="height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: #14171C; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500">主要操作</button>
+<button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">次要操作</button>
+<button type="button" style="height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: #B42318; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500">不能撤销的操作</button>
+<a href="Main.dc.html" style="color: #1D4ED8">链接</a>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">人、助手和系统</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #ECEEF2; font-size: 13px; font-weight: 600">L</span>成员</span>
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #E8F0FF; color: #1D4ED8; font-size: 13px; font-weight: 600">F</span>助手</span>
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #F4F5F7; border: 1px solid #C9CED6; color: #4A5160; font-size: 13px; font-weight: 600">·</span>系统记录</span>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">颜色与字体</h2>
+<p style="margin: 0; color: #4A5160">底色 #F4F5F7，卡片 #FFFFFF，文字 #14171C，次要文字 #4A5160，边线 #E3E6EB。进行中 #1D4ED8，等你处理 #B54708，已完成 #0F6B4F，出错 #B42318。字体是 Inter，中文回退到系统字体，正文 14 像素。</p>
+</section>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["notFound","unavailable","toasts","components"],"default":"notFound"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+var v = this.props.variant ?? 'notFound';
+var gray = ['#4A5160', '#ECEEF2'], blue = ['#1D4ED8', '#E8F0FF'], orange = ['#B54708', '#FFF1E0'], green = ['#0F6B4F', '#E3F3EC'], red = ['#B42318', '#FDECEA'];
+function chip(t, c) { return { t: t, fg: c[0], bg: c[1] }; }
+return {
+isMessage: v === 'notFound' || v === 'unavailable',
+isNotFound: v === 'notFound',
+isBusy: v === 'unavailable',
+isToasts: v === 'toasts',
+isKit: v === 'components',
+chips: [chip('排队中', gray), chip('待接单', gray), chip('进行中', blue), chip('等你批准', orange), chip('等你回答', orange), chip('已完成', green), chip('没做成', red), chip('已取消', gray)]
+};
+}
+}
+</script>
+</body>
+</html>

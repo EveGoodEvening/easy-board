@@ -1,0 +1,35 @@
+{
+  "name": "easy-board",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.22.3",
+    "npm": "12.2.2"
+  },
+  "packageManager": "npm@12.2.2",
+  "scripts": {
+    "notices:generate": "node scripts/third-party-notices.mjs --write",
+    "notices:check": "node scripts/third-party-notices.mjs --check",
+    "test:notices": "node --test scripts/third-party-notices.test.mjs",
+    "typecheck": "tsc -p tsconfig.core.json --noEmit",
+    "lint": "eslint src tests scripts --max-warnings 0",
+    "build:core": "tsc -p tsconfig.core.json",
+    "build": "npm run build:core",
+    "start:local": "npm run build:core && node dist/src/server/local-start.js",
+    "test:unit": "node --test dist/tests/unit/*.test.js",
+    "test:contract": "node --test dist/tests/contract/*.test.js",
+    "test:e2e:read": "node --test --test-concurrency=1 dist/tests/e2e/desk-read.spec.js",
+    "test:e2e:filters": "node --test --test-concurrency=1 dist/tests/e2e/filters.spec.js"
+  },
+  "dependencies": {
+    "@vercel/board": "0.57.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "eslint": "10.16.0",
+    "playwright": "1.65.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

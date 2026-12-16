@@ -1,0 +1,17 @@
+# FE.session — independent code review
+
+**BLOCK — one product defect in delivery-time space cardinality.** Static review of the five scoped working-tree files against integration base `05610f5800906520822e77d5d8e3c753a3d11366`, plus the committed contracts they call. No runtime checks rerun.
+
+## Blocking: a space can become settings-admitted while entry is held
+
+`src/server/desk-routes.ts:1527–1529` captures only spaces whose settings read proof is live at opening. The final admission fence checks losses only within that set (`1544–1551`); it never checks whether a previously excluded space now has a live proof. `accessSettings` samples the current settings clock and honors `validFrom` (`1014–1030`), so the set can grow without a new Board publication, policy, settings revision or name observation.
+
+For a member with two Board-readable, in-audience spaces, give A a live proof and B a proof that starts in the near future. Hold the last original-cookie lookup after A's ready/name observations; advance only the settings clock across B's `validFrom`, leaving A current. On release the route can send a 303 to A without ever reading B. If B also has a ready Board read, the current outcome requires an explicit choice. The same race can publish the empty state when the only candidate becomes settings-admitted. This does not expose B or bypass the destination's authorization, but it violates the plan's current zero/one/multiple decision at delivery. FE5 covers the opposite direction (loss and already-expired exclusion, `tests/contract/first-entry.test.ts:310–343`); the passing negative-to-ready Board race in FE4 starts with both spaces already settings-admitted or with no settings composed and does not exercise this edge.
+
+**Minimal repair and focused control:** On the same active publication, retain which Board-and-audience candidates were excluded by settings and veto delivery with the fixed 503 if one joins the admissible set at a fence. Preserve the existing 403 precedence for known losses; do not acquire the new candidate inside the old request or alter ordinary routes. Add a held-final-lookup case to FE5 with a future `validFrom` and a forward-only clock change, all other evidence unchanged. Require opaque 503, no `Location` and no B acquisition on the held request; require both links on a fresh GET.
+
+## Review boundary and evidence
+
+No separate blocker found in literal wire dispatch and cookie ambiguity, independent session/eligibility/roster/audience/Board-right checks, active-owner retirement versus diagnostic registration, retained ready and channel-scoped refusal witnesses, held proof loss and failed name classification, protected history, or the existing destination checks. `/entry` does not call `me`, prepare commands, enroll a person, or attribute a Board action. The unchanged diagnostic displays its observed local writer; it is not a human identity record. D22's protected journal remains separate and unimplemented by this slice.
+
+The worker's final logs in `/tmp/desk-first-entry.KAVGAyIw/` record 20 access/environment/entry contract leaves, 22 restrictive route leaves, two stock CLI leaves and six browser leaves passing, with no skips. The browser log records trusted native Back and Forward with one held replacement GET each and new-document 200/403 respectively. These are existing worker observations, not an independent rerun, and do not cover the blocking race. Live enrollment, SSO, provider authority and verified human attribution remain outside this local review.

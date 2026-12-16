@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>A13 环境自检</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 900px; box-sizing: border-box; padding: 24px 24px 56px; background: #F4F5F7; color: #14171C; font-family: Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; font-size: 14px; line-height: 1.5">
+<div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="display: block; width: 22px; height: 22px; border-radius: 6px; background: #14171C"></span>
+<strong style="font-size: 15px; font-weight: 600">Board Desk</strong>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600">环境自检</h1>
+<p style="margin: 0; color: #4A5160">Board Desk 已经部署到 Acme 团队。下面是它在 Board 上的身份，以及现在能做和还不能做的事。</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 14px; display: flex; flex-direction: column">
+<sc-for list="{{ checks }}" as="ck" hint-placeholder-count="4">
+<div style="display: flex; align-items: flex-start; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #EEF0F3">
+<span aria-hidden="true" style="flex: none; display: block; width: 14px; height: 14px; margin-top: 4px; box-sizing: border-box; border-radius: 50%; background: #0F6B4F"></span>
+<div style="flex: 1; min-width: 0"><div style="font-weight: 600">{{ ck.t }}</div><div style="font-size: 13px; color: #4A5160">{{ ck.m }}</div></div>
+<span style="font-size: 12.5px; color: #0F6B4F">正常</span>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #EEF0F3; background: #FFF7EC">
+<span aria-hidden="true" style="flex: none; display: block; width: 14px; height: 14px; margin-top: 4px; border-radius: 3px; background: #C2410C"></span>
+<div style="flex: 1 1 320px; min-width: 0"><div style="font-weight: 600">还没有管理权限</div><div style="font-size: 13px; color: #4A5160">只影响“分享与权限”功能。派活、跟进和审批都不受影响，可以以后再授权。</div></div>
+<a href="F6.dc.html" style="display: flex; align-items: center; height: 36px; box-sizing: border-box; padding: 0 14px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; text-decoration: none">了解怎么授权</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; padding: 16px 20px">
+<span aria-hidden="true" style="flex: none; display: block; width: 14px; height: 14px; margin-top: 4px; box-sizing: border-box; border-radius: 50%; border: 2px solid #5F6878"></span>
+<div style="flex: 1 1 320px; min-width: 0"><div style="font-weight: 600">还没有助手</div><div style="font-size: 13px; color: #4A5160">现在发出的请求会一直排队，直到有助手上线接单。</div></div>
+<a href="A8.dc.html" style="display: flex; align-items: center; height: 36px; box-sizing: border-box; padding: 0 14px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; text-decoration: none">添加助手</a>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-size: 12.5px; color: #4A5160">等价命令：vercel board whoami</span>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="Main.dc.html" style="display: flex; align-items: center; height: 40px; box-sizing: border-box; padding: 0 16px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; text-decoration: none">直接进入首页</a>
+<a href="A3.dc.html" style="display: flex; align-items: center; height: 40px; box-sizing: border-box; padding: 0 18px; border-radius: 8px; background: #14171C; color: #FFFFFF; font-weight: 500; text-decoration: none">开始设置</a>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+checks: [
+{ t: '已连上 Board', m: 'Acme 团队的默认 board（General）' },
+{ t: '身份', m: '以项目 board-desk 的身份读写。成员通过它发的消息会署名为「Lin via board-desk」。' },
+{ t: '可以读、发言、加标签', m: '范围是所有没有被单独设限的频道' },
+{ t: '实时更新', m: '事件监听已注册，状态变化会在几秒内出现在界面上' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

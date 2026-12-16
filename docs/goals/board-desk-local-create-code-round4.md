@@ -1,0 +1,10 @@
+# Board Desk LC.create / LC6a — independent code review, round 4
+
+**Converged on the sole [round-three P2](board-desk-local-create-code-round3.md#remaining-finding).** The final [K.requests create seam](../../tests/contract/requests.test.ts#L2082) distinguishes attempt supersession from visibility-witness supersession. The observer always returns `ready` and binds the same seed data; route currentness is always true, and both races use the original create credential, target and submission ID without changing fixture authority.
+
+- **First entry, before ACK.** The idle candidate starts current, with no SDK command calls. The gated writer has entered and completed the real create when the test rechecks the idle candidate, but the wrapper has not yet returned or thrown the lost ACK. The idle candidate is already stale. The exact trace is ordered prerequisite reads and one `create`; releasing the gate yields `unsettled`.
+- **Later receipt reservation, before settlement.** The first same-ID receipt check yields a current confirmed candidate. The next check holds the actual `posted(submissionId)` response; while held, the former candidate is already stale and the trace contains only that receipt lookup. On release, the replacement is current and confirms the exact landed ID. Both receipt phases assert exact lookup-and-detail traces, excluding another create or reconciliation write.
+
+The create seam retains wrong-operation and wrong-space denial before visibility observation, rejection of reordered needs without SDK calls, the busy competitor during the first held receipt, and the landed draft/owner/channel/ordered-needs assertions. The diff appends only the create seam; earlier K.requests cases, including inherited D20 reply coverage, are unchanged. This seam supplies the independent attempt-currentness evidence; the HTTP control remains a non-disclosure control, not an independent discriminator.
+
+Static review only. No executable checks run; the worker's 346 cases are not coordinator evidence.

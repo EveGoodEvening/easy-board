@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>G1 设置</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 900px; background: #F4F5F7; color: #14171C; font-family: Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; font-size: 14px; line-height: 1.5">
+<nav aria-label="主导航" style="flex: 1 1 220px; box-sizing: border-box; padding: 20px 14px; background: #FFFFFF; border-right: 1px solid #E3E6EB; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<span aria-hidden="true" style="display: block; width: 22px; height: 22px; border-radius: 6px; background: #14171C"></span>
+<strong style="font-size: 15px; font-weight: 600">Board Desk</strong>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="Main.dc.html" style="display: block; padding: 8px 10px; border-radius: 8px; color: #4A5160; text-decoration: none">首页</a>
+<a href="E1.dc.html" style="display: block; padding: 8px 10px; border-radius: 8px; color: #4A5160; text-decoration: none">助手</a>
+<a href="G1.dc.html" style="display: block; padding: 8px 10px; border-radius: 8px; background: #ECEEF2; color: #14171C; font-weight: 600; text-decoration: none">设置</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="padding: 0 10px 6px; font-size: 12px; font-weight: 600; color: #5F6878">空间</div>
+<a href="D1.dc.html" style="display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 8px; color: #4A5160; text-decoration: none"><span>修 bug</span><span style="color: #5F6878">6</span></a>
+<a href="D1.dc.html" style="display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 8px; color: #4A5160; text-decoration: none"><span>做需求</span><span style="color: #5F6878">3</span></a>
+<a href="D4.dc.html" style="display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 8px; color: #4A5160; text-decoration: none"><span>答疑</span><span style="color: #5F6878">0</span></a>
+</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 40px 48px">
+<div style="max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600">设置</h1>
+<span style="font-size: 13px; color: #4A5160">{{ crumb }}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="G1.dc.html" style="padding: 7px 14px; border-radius: 999px; border: 1px solid #C9CED6; background: {{ tab1 }}; color: #14171C; text-decoration: none">连接</a>
+<a href="G5.dc.html" style="padding: 7px 14px; border-radius: 999px; border: 1px solid #C9CED6; background: {{ tab2 }}; color: #14171C; text-decoration: none">成员</a>
+<a href="G6.dc.html" style="padding: 7px 14px; border-radius: 999px; border: 1px solid #C9CED6; background: {{ tab3 }}; color: #14171C; text-decoration: none">通知</a>
+</div>
+<sc-if value="{{ isConnections }}" hint-placeholder-val="{{ true }}">
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #EEF0F3">
+<div><div style="font-weight: 600">Slack</div><div style="font-size: 13px; color: #4A5160">已连接 Acme 工作区 · 3 个频道 · <span style="color: #B42318">1 个需要处理</span></div></div>
+<a href="G2.dc.html" style="display: flex; align-items: center; height: 36px; box-sizing: border-box; padding: 0 14px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; text-decoration: none">管理</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #EEF0F3">
+<div><div style="font-weight: 600">GitHub</div><div style="font-size: 13px; color: #4A5160">已连接 acme/web · issue 和 pull request 会进到空间里</div></div>
+<a href="G4.dc.html" style="display: flex; align-items: center; height: 36px; box-sizing: border-box; padding: 0 14px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; text-decoration: none">管理</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px">
+<div><div style="font-weight: 600">Linear</div><div style="font-size: 13px; color: #4A5160">还没有连接</div></div>
+<button type="button" style="height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: #14171C; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500">连接</button>
+</div>
+</div>
+<a href="G3.dc.html" style="align-self: flex-start; color: #1D4ED8">过去 24 小时有 2 条消息没有送达 Slack</a>
+</sc-if>
+<sc-if value="{{ isTable }}" hint-placeholder-val="{{ false }}">
+<div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px">
+<div style="min-width: 760px">
+<div style="display: grid; grid-template-columns: {{ grid }}; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #E3E6EB; font-size: 12.5px; font-weight: 600; color: #4A5160"><span>{{ h1 }}</span><span>{{ h2 }}</span><span>{{ h3 }}</span><span>{{ h4 }}</span><span>{{ h5 }}</span></div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: {{ grid }}; gap: 12px; align-items: center; padding: 14px 16px; border-bottom: 1px solid #EEF0F3"><span style="font-weight: 600">{{ r.c1 }}</span><span style="color: #4A5160">{{ r.c2 }}</span><span style="color: #4A5160">{{ r.c3 }}</span><span style="color: #4A5160">{{ r.c4 }}</span><span style="color: {{ r.ink }}">{{ r.c5 }}</span></div>
+</sc-for>
+</div>
+</div>
+<p style="margin: 0; color: #4A5160">{{ note }}</p>
+<sc-if value="{{ isSlack }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="padding: 14px 16px; background: #FEF3F2; border: 1px solid #F1B5AF; border-radius: 10px">#feature-asks 现在收不到消息。Slack 只把频道消息发给在频道里的应用，到那个频道里发一条 /invite @Board Desk 就能恢复。</div>
+<button type="button" style="align-self: flex-start; height: 40px; padding: 0 16px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF; color: #14171C; font-family: inherit; font-size: 14px">添加频道</button>
+</sc-if>
+<sc-if value="{{ isGithub }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; align-items: flex-start; gap: 8px"><input type="checkbox" style="width: 16px; height: 16px; margin: 3px 0 0"><span>把在 Board Desk 里写的回复发回 GitHub<span style="display: block; font-size: 12.5px; color: #4A5160">来自 Slack 的消息不会被发过去</span></span></label>
+</sc-if>
+<sc-if value="{{ isMembers }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<input type="text" aria-label="邀请成员" placeholder="tao@acme.com" style="flex: 1 1 280px; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9CED6; border-radius: 8px; font-family: inherit; font-size: 14px; color: #14171C">
+<button type="button" style="height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: #14171C; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500">邀请</button>
+</div>
+<label style="display: flex; align-items: flex-start; gap: 8px; padding: 16px 20px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px"><input type="checkbox" style="width: 16px; height: 16px; margin: 3px 0 0"><span>允许邀请访客<span style="display: block; font-size: 12.5px; color: #4A5160">访客是没有 Vercel 席位的同事。他们只能进入你指定的空间，发的消息会署名为“名字 via board-desk”。只有团队 owner 可以开启。</span></span></label>
+</sc-if>
+</sc-if>
+<sc-if value="{{ isNotify }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; display: flex; flex-direction: column">
+<sc-for list="{{ toggles }}" as="t" hint-placeholder-count="4">
+<label style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #EEF0F3"><span><span style="display: block; font-weight: 600">{{ t.t }}</span><span style="display: block; font-size: 13px; color: #4A5160">{{ t.m }}</span></span><span style="flex: none; padding: 2px 12px; border-radius: 999px; font-size: 12.5px; color: {{ t.fg }}; background: {{ t.bg }}">{{ t.st }}</span></label>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["connections","slack","failures","github","members","notifications"],"default":"connections"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+var v = this.props.variant ?? 'connections';
+var ok = '#0F6B4F', bad = '#B42318', plain = '#4A5160', link = '#1D4ED8';
+function row(a, b, c, d, e, ink) { return { c1: a, c2: b, c3: c, c4: d, c5: e, ink: ink }; }
+var t = {
+slack: { crumb: '连接 / Slack', grid: '1.3fr 1fr 0.8fr 0.8fr 1.3fr', heads: ['Slack 频道', '空间', '方向', '频道人数', '状态'], rows: [row('#agent-requests', '修 bug', '双向', '42', '正常', ok), row('#feature-asks', '做需求', '双向', '18', '应用不在频道里', bad), row('#ask-eng', '答疑', '双向', '27', '正常', ok)], note: '助手的工作笔记默认不发到 Slack。只有 Board Desk 的正式部署可以做同步，其他项目的部署不行。' },
+failures: { crumb: '连接 / Slack / 没送达的消息', grid: '0.6fr 1.2fr 1.2fr 1.8fr 0.8fr', heads: ['时间', '请求', '内容', '原因', '操作'], rows: [row('10:42', '修复结算超时', 'fixer 的进度回复', '重试 5 次后放弃：频道已归档', '重新发送', link), row('09:15', '升级支付 SDK', '状态消息的更新', '重试 5 次后放弃：应用不在频道里', '重新发送', link)], note: '一条消息送不到时会自动重试 5 次，之后记在这里，不会卡住后面的消息。' },
+github: { crumb: '连接 / GitHub', grid: '1.2fr 1.2fr 1fr 1fr 1fr', heads: ['仓库', '进来的内容', '空间', '方向', '状态'], rows: [row('acme/web', 'issue', '修 bug', '只进不出', '正常', ok), row('acme/web', 'pull request', '做需求', '只进不出', '正常', ok)], note: 'GitHub 上的评论、评审和状态会进到空间里。这里的回复默认不发回 GitHub，因为仓库可能是公开的。' },
+members: { crumb: '成员 · 12 人', grid: '1fr 1.6fr 1fr 1.2fr 1fr', heads: ['名字', '邮箱', 'Desk 角色', 'Vercel 团队角色', '上次活跃'], rows: [row('Lin（你）', 'lin@acme.com', '管理员', 'Owner', '刚刚', plain), row('Ada', 'ada@acme.com', '成员', 'Member', '10 分钟前', plain), row('Mei', 'mei@acme.com', '成员', 'Member', '昨天', plain), row('Jun', 'jun@acme.com', '成员', 'Developer', '3 天前', plain)], note: '成员能看到 Board Desk 能读的所有空间，除非空间单独设了分享范围。' }
+}[v];
+var table = !!t;
+t = t ?? { crumb: v === 'notifications' ? '通知 · 只影响你自己' : '连接', grid: '1fr 1fr 1fr 1fr 1fr', heads: ['', '', '', '', ''], rows: [], note: '' };
+var onS = { st: '已开启', fg: '#0F6B4F', bg: '#E3F3EC' }, offS = { st: '已关闭', fg: '#4A5160', bg: '#ECEEF2' };
+function tog(title, m, s) { return { t: title, m: m, st: s.st, fg: s.fg, bg: s.bg }; }
+var third = v === 'notifications', second = v === 'members';
+return {
+crumb: t.crumb, grid: t.grid, rows: t.rows, note: t.note,
+h1: t.heads[0], h2: t.heads[1], h3: t.heads[2], h4: t.heads[3], h5: t.heads[4],
+isConnections: v === 'connections',
+isTable: table,
+isSlack: v === 'slack',
+isGithub: v === 'github',
+isMembers: second,
+isNotify: third,
+toggles: [
+tog('有事等我处理时，在 Slack 里私信我', '助手需要你批准或回答的时候', onS),
+tog('同样的提醒也发一封邮件', '发到 lin@acme.com', offS),
+tog('每天早上 9 点的摘要', '昨天完成了什么、今天还有什么在等你', onS),
+tog('助手掉线时提醒我', '只有管理员会收到', onS)
+],
+tab1: !second && !third ? '#ECEEF2' : '#FFFFFF',
+tab2: second ? '#ECEEF2' : '#FFFFFF',
+tab3: third ? '#ECEEF2' : '#FFFFFF'
+};
+}
+}
+</script>
+</body>
+</html>

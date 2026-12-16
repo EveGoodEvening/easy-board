@@ -1,0 +1,9 @@
+# Board Desk I3dr — independent static download-plan review, round 3
+
+**PASS — DR5 design oracle.** The [sole remaining finding](board-desk-i3d-download-plan-rereview.md#required-fix--superseded-negative-on-the-retained-error-branch) is closed. The revised DR5 requires a real retained byte rejection, root deletion, and an admitted target-negative closing result before the one-shot final session lookup is held. A different live root's ordinary detail GET must complete with 200 through the same handler, policy, source and exact space before that lookup is released. [`readerFor`](../../src/server/desk-routes.ts#L475) shares the reconciler by policy and space, not by root or viewer; [`admit` and `isCurrent`](../../src/server/board/events.ts#L40) make the later ready admission invalidate the negative. The [pre-lookup hook](../../tests/support/auth-lifecycle.ts#L79) runs before the session snapshot, and the final currency check precedes serialization without another await.
+
+With authority unchanged and no qualifying throttle, the actual wire response must match an independent same-method generic **503** control in status, nonvolatile headers and raw body, with no early response, file metadata/bytes or retained error. The unchanged-stamp run instead requires the exact generic **404**, with controls isolated from its admission. Matching-ready supersession and final-auth rejection with and without retirement remain separate controls.
+
+No regression in the accepted private-stop/lifecycle, one-way owner retirement/same-listener handoff, or body/reader/reservation ownership contracts. All eight unfiltered serial browser callers remain: `desk-read`, `request`, `filters`, `connections`, `setup`, `assistants`, `spaces`, `sharing`.
+
+Static design verdict only. No implementation authorization, execution, hosted, restore or D18 credit. EV10.files and EV19.files remain held.
